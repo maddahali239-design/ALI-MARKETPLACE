@@ -1,13 +1,9 @@
 {
   "$schema": "https://vercel.sh",
   "buildCommand": "npm run build",
+  "outputDirectory": "public",
   "regions": ["hnd1"],
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "public/**"
-    }
-  },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index.js" }
+    { "source": "/api/(.*)", "destination": "/api/index.js" }
   ]
 }
