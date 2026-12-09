@@ -74,15 +74,16 @@ export function createApp() {
   api.use(notFound);
   app.use('/api', api);
 
-  // Optional: serve the website from this same server, so there is no cross-site setup to do.
-  if (config.staticDir) {
-    const dir = path.resolve(config.staticDir);
-    const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-    if (backendDir === dir || backendDir.startsWith(dir + path.sep)) {
-      throw new Error('STATIC_DIR must not contain the backend folder, or your .env file would be public. Point it at the web folder.');
-    }
-    app.use(express.static(dir, { dotfiles: 'ignore' }));
+  // Serve the website from STATIC_DIR or the built backend/public folder
+  const backendDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+  const dir = config.staticDir
+    ? path.resolve(config.staticDir)
+    : path.resolve(backendDir, 'public');
+
+  if (backendDir === dir || backendDir.startsWith(dir + path.sep)) {
+    throw new Error('STATIC_DIR must not contain the backend folder, or your .env file would be public.');
   }
+  app.use(express.static(dir, { dotfiles: 'ignore' }));
 
   app.use(notFound);
   app.use(errorHandler);
@@ -92,4 +93,3 @@ export function createApp() {
 const app = createApp();
 
 export default app;
-
