@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sell on VELORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#24104f;--plum2:#391d73;--gold:#ffb21a;--rose:#e5245c;--ink:#1c1630;--mute:#6a647c;--line:#e3e0ec;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);line-height:1.5;font-size:16px}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,.logo{font-family:var(--display);line-height:1.1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font-size:26px;font-weight:800;color:var(--plum)}.logo i{display:block;height:4px;margin-top:2px;border-radius:4px;background:linear-gradient(90deg,var(--gold) 65%,var(--rose) 65%)}
+.logo small{font-family:var(--body);font-size:14px;color:var(--mute);font-weight:600;margin-inline-start:6px}
+nav{margin-inline-start:auto;display:flex;gap:10px;align-items:center}
+nav a:not(.btn){padding:8px 10px}
+.btn{display:inline-block;border-radius:24px;padding:10px 22px;font-weight:700;background:var(--gold);color:var(--ink);border:1px solid #d99a00}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;border-color:#fff8;color:#fff}.btn.line{background:#fff;border-color:#bdb8d0}
+.hero{background:linear-gradient(120deg,var(--plum),#6a2a8f 60%,#c9246b);color:#fff;padding:72px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,60px);font-weight:800;max-width:14ch}
+.hero p{font-size:18px;margin:16px 0 26px;max-width:46ch}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .card{background:#fff;color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 20px 50px #0004}
+.hero .card h2{font-size:20px;margin-bottom:10px}
+.hero .card li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:15px}.hero .card li:last-child{border:0}
+.hero .card b{font-variant-numeric:tabular-nums}
+section{padding:60px 0}
+section h2{font-size:32px;margin-bottom:26px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:12px;padding:18px}
+.steps li:before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--plum2);color:#fff;font-weight:700;margin-bottom:10px}
+.steps h3{font-size:18px;margin-bottom:6px}.steps p{color:var(--mute);font-size:14.5px}
+.alt{background:#f4f2fa}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.perks h3{font-size:19px;margin-bottom:6px}.perks p{color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{font-weight:700;cursor:pointer}details p{color:var(--mute);margin-top:8px;max-width:70ch}
+.final{background:var(--plum);color:#fff;text-align:center}
+.final p{margin:10px 0 22px;color:#d6cff0}
+footer{background:#140a2e;color:#cfc6ea;text-align:center;padding:22px;font-size:13px}
+@media(max-width:860px){.hero .wrap,.perks{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="sell.html">VELORA<small>Sell</small><i></i></a>
+ <nav><a href="index.html">Shop VELORA</a><a href="seller/index.html">Sign in</a><a class="btn" href="seller/register.html">Start selling</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <div>
+  <h1>Open your store on VELORA</h1>
+  <p>Register your store, get approved, list your products and get paid for every delivered order. Eight collections, one shopping cart.</p>
+  <div class="cta"><a class="btn" href="seller/register.html">Start selling</a><a class="btn ghost" href="seller/index.html">Sign in to Seller Studio</a></div>
+ </div>
+ <div class="card">
+  <h2>Your Seller Studio</h2>
+  <ul>
+   <li><span>Products and stock</span><b>Add, edit, hide</b></li>
+   <li><span>Orders</span><b>Process and ship</b></li>
+   <li><span>Earnings</span><b>Request a payout</b></li>
+   <li><span>Store page</span><b>Your own link</b></li>
+  </ul>
+ </div>
+</div></div>
+
+<section><div class="wrap">
+ <h2>How it works</h2>
+ <ol class="steps">
+  <li><h3>Register your store</h3><p>Create a seller account and tell us about your store. It takes a few minutes.</p></li>
+  <li><h3>Get approved</h3><p>VELORA reviews each application. You can check the status in Seller Studio.</p></li>
+  <li><h3>List your products</h3><p>Add products with prices and stock. New products are checked before they go live.</p></li>
+  <li><h3>Ship and get paid</h3><p>Ship each order. When it is delivered, your earnings are added and you can request a payout.</p></li>
+ </ol>
+</div></section>
+
+<section class="alt"><div class="wrap">
+ <h2>What you get</h2>
+ <div class="perks">
+  <div><h3>A panel of your own</h3><p>Seller Studio shows only your products, your orders and your earnings. Other sellers' data is never visible to you.</p></div>
+  <div><h3>Pay only when you sell</h3><p>VELORA keeps a commission on delivered orders. Your rate is shown in Seller Studio, next to your earnings.</p></div>
+  <div><h3>Shoppers around the world</h3><p>The store works in 11 languages and 12 currencies, with delivery dates shown for the shopper's address.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Questions sellers ask</h2>
+ <details><summary>How long does approval take?</summary><p>VELORA reviews applications manually. Until you are approved you can sign in and see your application, but you cannot list products.</p></details>
+ <details><summary>Can I use my shopper account to sell?</summary><p>No. Selling needs its own seller account. Register with a different email address from your shopper account.</p></details>
+ <details><summary>When do I get paid?</summary><p>Earnings count once an order is delivered, after VELORA's commission. You can request a payout once you have at least $10 available.</p></details>
+ <details><summary>Do I have to pay to register?</summary><p>No fee is charged to register. Commission applies to delivered orders only.</p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+ <h2>Ready to open your store?</h2>
+ <p>Register in a few minutes. You can add your products once you are approved.</p>
+ <a class="btn" href="seller/register.html">Start selling</a>
+</div></section>
+<footer>© 2026 VELORA. </footer>
+</body>
+</html>
+

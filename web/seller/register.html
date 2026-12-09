@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register as a seller — VELORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/auth.css">
+</head>
+<body>
+<div class="top"><a class="logo" href="../sell.html" aria-label="Sell on VELORA">VELORA<small>Seller registration</small><i></i></a></div>
+<main class="wide">
+ <ol class="steps" id="steps"><li>Your account</li><li>Your store</li><li>Review and submit</li></ol>
+ <form class="box" id="f" novalidate>
+  <div class="err" id="err" role="alert" hidden></div>
+
+  <section data-step="0" class="box" style="border:0;padding:0">
+   <h1>Create your seller account</h1>
+   <label>Your full name<input name="name" autocomplete="name" required></label>
+   <label>Email<input type="email" name="email" autocomplete="username" required><small>Use a different email from your shopper account, if you have one.</small></label>
+   <div class="two">
+    <label>Password<input type="password" name="password" autocomplete="new-password" required><small>At least 8 characters</small></label>
+    <label>Re-enter password<input type="password" name="again" autocomplete="new-password" required></label>
+   </div>
+  </section>
+
+  <section data-step="1" class="box" style="border:0;padding:0" hidden>
+   <h1>Tell us about your store</h1>
+   <label>Store name<input name="store" maxlength="100" required><small>Shoppers see this name next to your products.</small></label>
+   <label>Main collection<select name="category"></select></label>
+   <div class="two">
+    <label>City<input name="city" autocomplete="address-level2" required></label>
+   <label>Home country / sales market<select name="countryCode" autocomplete="country" required disabled><option value="">Loading available markets…</option></select><small>Only countries enabled by VELORA are available. Your home country is your default market.</small></label>
+   </div>
+   <label>Phone number<input type="tel" name="phone" autocomplete="tel" required></label>
+   <label>What do you sell?<textarea name="about" maxlength="400" placeholder="A sentence or two for your store page"></textarea></label>
+  </section>
+
+  <section data-step="2" class="box" style="border:0;padding:0" hidden>
+   <h1>Review and submit</h1>
+   <dl class="rv" id="rv"></dl>
+   <p class="note">VELORA reviews every application before a store can list products. You can sign in to Seller Studio straight away to check the status. Payout details are collected after approval, never on this form.</p>
+   <label style="flex-direction:row;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" name="agree" style="width:auto;margin-top:4px"> I have read and agree to the VELORA Seller Agreement, including the commission charged on delivered orders.</label>
+  </section>
+
+  <div class="row"><button type="button" class="btn alt" id="back" hidden>Back</button><button class="btn" id="go">Continue</button></div>
+ </form>
+ <p class="sell">Already selling on VELORA? <a href="index.html">Sign in to Seller Studio</a></p>
+ <p class="sell">Looking to shop instead? <a href="../register.html">Create a shopper account</a></p>
+</main>
+<footer><a href="../sell.html">About selling</a><a href="../index.html">Back to VELORA</a><br>© 2026 VELORA. </footer>
+<script src="../shared/art.js"></script>
+<script src="../shared/db.js"></script>
+<script>
+const f=document.getElementById('f'),err=document.getElementById('err'),go=document.getElementById('go'),back=document.getElementById('back');
+const sections=[...document.querySelectorAll('[data-step]')],dots=[...document.querySelectorAll('#steps li')];
+f.category.innerHTML=CATS.map(c=>`<option value="${c.id}">${c.n[0]}</option>`).join('');
+function loadMarkets(){
+ const markets=DB.data.markets||[];
+ f.countryCode.innerHTML=markets.length?markets.map(country=>`<option value="${country.code}" ${country.code==='PK'?'selected':''}>${country.name} (${country.currencyCode})</option>`).join(''):'<option value="">No markets are available</option>';
+ f.countryCode.disabled=!markets.length;
+}
+addEventListener('velora:data-ready',loadMarkets);
+loadMarkets();
+const s0=DB.session();if(s0&&s0.user.role==='seller')location.replace('index.html');
+let step=0;
+const show=n=>{step=n;sections.forEach((s,i)=>s.hidden=i!==n);dots.forEach((d,i)=>d.className=i<n?'done':i===n?'on':'');back.hidden=n===0;go.textContent=n===2?'Submit application':'Continue';err.hidden=true;
+ if(n===2){const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const country=DB.data.markets.find(item=>item.code===f.countryCode.value);
+  document.getElementById('rv').innerHTML=[['Name',f.name.value],['Email',f.email.value],['Store name',f.store.value],['Collection',CATS.find(c=>c.id===f.category.value).n[0]],['Location',f.city.value+', '+(country?.name||'')],['Home market',country?`${country.name} (${country.currencyCode})`:''],['Phone',f.phone.value]].map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}
+ f.querySelector('[data-step="'+n+'"] input,[data-step="'+n+'"] select')?.focus()};
+const fail=m=>{err.textContent=m;err.hidden=false;return false};
+function valid(n){
+ if(n===0){if(f.name.value.trim().length<2)return fail('Enter your name');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim()))return fail('Enter a valid email address');
+  if(f.password.value.length<8)return fail('Use at least 8 characters for your password');if(f.password.value!==f.again.value)return fail('The two passwords do not match')}
+ if(n===1){if(f.store.value.trim().length<2)return fail('Enter your store name');if(!f.city.value.trim()||!f.countryCode.value)return fail('Enter your city and choose an active home market');if(f.phone.value.trim().length<6)return fail('Enter a phone number we can reach you on')}
+ return true}
+back.onclick=()=>show(step-1);
+f.addEventListener('submit',async e=>{e.preventDefault();
+ if(!valid(step))return;
+ if(step<2)return show(step+1);
+ if(!f.agree.checked)return fail('Agree to the Seller Agreement to continue');
+ go.disabled=true;
+ try{await DB.register({role:'seller',name:f.name.value,email:f.email.value,password:f.password.value,business:{name:f.store.value,category:f.category.value,city:f.city.value,countryCode:f.countryCode.value,phone:f.phone.value,about:f.about.value}});location.href='index.html'}
+ catch(x){fail(x.message);go.disabled=false;if(/email/i.test(x.message))show(0);else if(/store/i.test(x.message))show(1);err.textContent=x.message;err.hidden=false}});
+</script>
+</body>
+</html>
+

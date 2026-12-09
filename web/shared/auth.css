@@ -1,0 +1,49 @@
+﻿/* Sign-in and registration pages (customer and seller). Amazon-style: logo on top, one centred card. */
+:root{--plum:#24104f;--plum2:#391d73;--gold:#ffb21a;--rose:#e5245c;--ink:#1c1630;--mute:#6a647c;--line:#d5d2e0;--bad:#b01040;--ok:#0b7a53;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Figtree',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--body);color:var(--ink);background:#fff;font-size:14.5px;line-height:1.5;min-height:100vh;display:flex;flex-direction:column}
+a{color:#4a2aa8}a:hover{color:var(--rose)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{display:flex;justify-content:center;padding:22px 16px 14px}
+.logo{font-family:var(--display);font-weight:800;font-size:34px;color:var(--plum);text-decoration:none;line-height:1.1}
+.logo i{display:block;height:5px;margin-top:2px;border-radius:5px;background:linear-gradient(90deg,var(--gold) 65%,var(--rose) 65%)}
+.logo small{font-family:var(--body);font-weight:600;font-size:14px;color:var(--mute);margin-inline-start:8px}
+main{width:min(380px,100%);margin:0 auto;padding:0 16px 24px;flex:1}
+main.wide{width:min(560px,100%)}
+.box{border:1px solid var(--line);border-radius:10px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.box h1{font-family:var(--display);font-size:28px;font-weight:600}
+.box label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:13.5px}
+.box label small{font-weight:400;color:var(--mute)}
+.box input,.box select,.box textarea{border:1px solid #8d89a0;border-radius:6px;padding:9px 10px;background:#fff;font-weight:400;width:100%}
+.box textarea{min-height:84px;resize:vertical}
+.box input:focus,.box select:focus,.box textarea:focus{border-color:var(--plum2);box-shadow:0 0 0 3px #ffb21a88;outline:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;border:1px solid #d99a00;background:linear-gradient(#ffd24d,#ffb21a);color:var(--ink);border-radius:20px;padding:9px 14px;font-weight:700;cursor:pointer}
+.btn:hover{background:linear-gradient(#ffcc33,#f5a800);color:var(--ink)}
+.btn.alt{background:#f4f2fa;border-color:#bdb8d0}
+.btn.alt:hover{background:#e9e6f4}
+.btn.dark{background:var(--plum2);border-color:var(--plum2);color:#fff}.btn.dark:hover{background:var(--plum);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.row{display:flex;gap:10px}.row .btn{width:auto;flex:1}
+.err{background:#fde8ee;border:1px solid #e9a9bb;border-left:4px solid var(--bad);border-radius:6px;padding:10px 12px;color:#7a0d2b}
+.note{background:#f4f2fa;border-radius:8px;padding:10px 12px;font-size:13px;color:var(--mute)}
+.fine{font-size:12.5px;color:var(--mute)}
+.or{display:flex;align-items:center;gap:10px;margin:18px 0 12px;color:var(--mute);font-size:12.5px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.sell{margin-top:18px;text-align:center;font-size:13.5px}
+.seller-cta{margin-top:18px;border:1px solid #ded8ef;border-radius:12px;padding:14px;text-align:center;background:linear-gradient(135deg,#f8f5ff,#eef4ff)}
+.seller-cta>span{display:block;margin-bottom:10px;font-weight:700;color:var(--plum)}
+.account-premium,.seller-cta{box-shadow:0 12px 30px #24104f12}
+.perk{display:flex;gap:10px;align-items:center;border:1px dashed var(--gold);background:#fff8e6;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
+.perk b{font-family:var(--display);background:var(--gold);padding:2px 8px;border-radius:4px}
+.steps{display:flex;gap:0;margin:0 0 14px;list-style:none}
+.steps li{flex:1;text-align:center;font-size:13px;color:var(--mute);border-top:4px solid var(--line);padding-top:6px}
+.steps li.on{border-color:var(--plum2);color:var(--ink);font-weight:700}
+.steps li.done{border-color:var(--ok);color:var(--ok)}
+dl.rv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px}dl.rv dt{color:var(--mute)}dl.rv dd{font-weight:600;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);background:#f7f6fb;text-align:center;padding:18px 16px;font-size:12.5px;color:var(--mute)}
+footer a{color:var(--mute);margin:0 8px}
+@media(max-width:480px){.two{grid-template-columns:1fr}.box{padding:18px 16px}}
+

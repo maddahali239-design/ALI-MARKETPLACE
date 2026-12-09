@@ -1,0 +1,16 @@
+# Local development database only. Change the password for anything that is not on your own computer.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: alivora
+      POSTGRES_PASSWORD: alivora_dev_ALIKING
+      POSTGRES_DB: alivora
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - alivora_pg:/var/lib/postgresql/data
+
+volumes:
+  alivora_pg:

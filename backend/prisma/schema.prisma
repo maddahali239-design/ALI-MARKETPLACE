@@ -1,0 +1,367 @@
+// ALIVORA database: one brand, many vendors.
+// Money is stored as integer cents (priceCents, totalCents...) so there are no rounding errors.
+// Commission is stored as basis points: 1000 = 10%.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  VENDOR
+  CUSTOMER
+}
+
+enum Currency {
+  USD
+  PKR
+}
+
+enum VendorStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  REJECTED
+}
+
+enum ProductStatus {
+  DRAFT
+  PENDING
+  LIVE
+  REJECTED
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  COD
+  CARD
+  WALLET
+}
+
+enum PayoutStatus {
+  REQUESTED
+  PAID
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+
+  vendor Vendor?
+  orders Order[]
+}
+
+model Vendor {
+  id               String       @id @default(cuid())
+  userId           String       @unique
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessName     String
+  city             String
+  slug             String       @unique @default(cuid())
+  logoUrl          String?
+  bannerUrl        String?
+  themeColor       String       @default("#14566A")
+  storeDescription String?
+  storeLayout      String       @default("grid")
+  themeDraft       Json?
+  themePublished   Json?
+  whatsappNumber   String?
+  whatsappEnabled  Boolean      @default(false)
+  payoutMethod     String?
+  payoutAccountName String?
+  payoutAccountNumber String?
+  currency         Currency     @default(USD)
+  homeCountryCode  String       @default("PK") @db.VarChar(2)
+  homeCountry      MarketCountry @relation("VendorHomeCountry", fields: [homeCountryCode], references: [code], onDelete: Restrict)
+  commissionBps    Int          @default(1000)
+  aiCredits        Int          @default(15)
+  aiCreditsUsed    Int          @default(0)
+  status           VendorStatus @default(PENDING)
+  createdAt        DateTime     @default(now())
+
+  products     Product[]
+  orderItems   OrderItem[]
+  payouts      Payout[]
+  markets      VendorMarket[]
+  collections  Category[]
+  subscription VendorSubscription?
+  shipments    Shipment[]
+}
+
+model MarketCountry {
+  code              String   @id @db.VarChar(2)
+  name              String   @unique
+  currencyCode      String   @db.VarChar(3)
+  usdExchangeRate   Float?
+  active            Boolean  @default(false)
+  sortOrder         Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  homeVendors Vendor[]       @relation("VendorHomeCountry")
+  vendorMarkets VendorMarket[]
+  orders      Order[]
+
+  @@index([active, sortOrder])
+}
+
+model VendorMarket {
+  vendorId        String
+  vendor          Vendor        @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  countryCode     String        @db.VarChar(2)
+  country         MarketCountry @relation(fields: [countryCode], references: [code], onDelete: Cascade)
+  enabled         Boolean       @default(true)
+  deliveryFeeCents Int?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@id([vendorId, countryCode])
+  @@index([countryCode, enabled])
+}
+
+model Category {
+  id        String     @id @default(cuid())
+  slug      String     @unique
+  name      String
+  imageUrl  String?
+  sortOrder Int        @default(0)
+  visible   Boolean    @default(true)
+  vendorId  String?
+  vendor    Vendor?    @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  parentId  String?
+  parent    Category?  @relation("CategoryChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Category[] @relation("CategoryChildren")
+
+  products Product[]
+
+  @@index([vendorId, parentId])
+}
+
+model ProductVariantGroup {
+  id       String    @id @default(cuid())
+  images   Json?
+  variants Product[]
+}
+
+model Product {
+  id             String        @id @default(cuid())
+  vendorId       String
+  vendor         Vendor        @relation(fields: [vendorId], references: [id])
+  variantGroupId String?
+  variantGroup   ProductVariantGroup? @relation(fields: [variantGroupId], references: [id], onDelete: SetNull)
+  variantOptions Json?
+  categoryId     String
+  category       Category      @relation(fields: [categoryId], references: [id])
+  name           String
+  description    String?       @db.Text
+  seoTags        String?       @db.Text
+  sku            String        @unique
+  priceCents     Int
+  compareAtCents Int?
+  stock          Int           @default(0)
+  status         ProductStatus @default(DRAFT)
+  imageUrl       String?
+  // The demo store draws its pictures from these two fields. Real photos go in imageUrl.
+  artKey         String?
+  artColor       String?
+  ratingAvg      Float         @default(0)
+  ratingCount    Int           @default(0)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  orderItems OrderItem[]
+
+  @@index([vendorId])
+  @@index([variantGroupId])
+  @@index([categoryId, status])
+  @@index([status])
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  number        Int           @unique @default(autoincrement())
+  userId        String?
+  user          User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status        OrderStatus   @default(PENDING)
+  payment       PaymentMethod @default(COD)
+  currency      Currency      @default(USD)
+  customerName  String
+  customerEmail String
+  shipName      String
+  shipStreet    String
+  shipCity      String
+  shipZip       String?
+  shipCountry   String
+  marketCountryCode String?       @db.VarChar(2)
+  marketCountry MarketCountry? @relation(fields: [marketCountryCode], references: [code], onDelete: SetNull)
+  shipPhone     String
+  subtotalCents Int
+  discountCents Int           @default(0)
+  shippingCents Int
+  totalCents    Int
+  couponCode    String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  items OrderItem[]
+  shipments     Shipment[]
+
+  @@index([status, createdAt])
+  @@index([customerEmail])
+  @@index([userId])
+}
+
+// One row per product in an order. The price, name and commission rate are copied
+// at the moment of purchase, so later price or rate changes never rewrite history.
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product @relation(fields: [productId], references: [id])
+  vendorId       String
+  vendor         Vendor  @relation(fields: [vendorId], references: [id])
+  productName    String
+  unitPriceCents Int
+  quantity       Int
+  commissionBps  Int
+
+  @@index([orderId])
+  @@index([vendorId])
+}
+
+model Shipment {
+  id            String   @id @default(cuid())
+  orderId       String
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  vendorId      String
+  vendor        Vendor   @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  courierName   String
+  trackingNumber String
+  shippedAt     DateTime @default(now())
+
+  @@unique([orderId, vendorId])
+  @@index([vendorId, shippedAt])
+}
+
+model Payout {
+  id          String       @id @default(cuid())
+  vendorId    String
+  vendor      Vendor       @relation(fields: [vendorId], references: [id])
+  amountCents Int
+  status      PayoutStatus
+  requestedAt DateTime     @default(now())
+  paidAt      DateTime?
+
+  @@index([vendorId, status])
+}
+
+model Coupon {
+  id            String       @id @default(cuid())
+  code          String       @unique
+  type          DiscountType
+  value         Int // percent (1-100) or cents, depending on type
+  minOrderCents Int          @default(0)
+  expiresAt     DateTime?
+  active        Boolean      @default(true)
+  uses          Int          @default(0)
+  createdAt     DateTime     @default(now())
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+}
+
+enum AiCreditPeriod {
+  ONE_TIME
+  MONTHLY
+}
+
+model SubscriptionPlan {
+  id              String         @id @default(cuid())
+  name            String         @unique
+  priceCents      Int
+  maxProducts     Int
+  aiCredits       Int            @default(0)
+  aiCreditsPeriod AiCreditPeriod @default(MONTHLY)
+  active          Boolean        @default(true)
+  createdAt       DateTime       @default(now())
+
+  subscriptions VendorSubscription[]
+}
+
+model VendorSubscription {
+  id        String             @id @default(cuid())
+  vendorId  String             @unique
+  vendor    Vendor             @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  planId    String
+  plan      SubscriptionPlan   @relation(fields: [planId], references: [id])
+  status    SubscriptionStatus @default(ACTIVE)
+  renewsAt  DateTime
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+}
+
+// Always exactly one row (id = 1).
+model StoreSetting {
+  id                     Int     @id @default(1)
+  name                   String  @default("ALIVORA")
+  supportEmail           String  @default("support@alivora.example")
+  defaultCommissionBps   Int     @default(1000)
+  freeShippingCents      Int     @default(5000)
+  shippingFeeCents       Int     @default(300)
+  usdToPkrRate           Int     @default(28000)
+  requireProductApproval Boolean @default(true)
+  allowVendorSignup      Boolean @default(true)
+  homepageConfig         Json    @default("{}")
+}
+
+model AiPlatformSetting {
+  id                       Int     @id @default(1)
+  enabled                  Boolean @default(true)
+  textEnabled              Boolean @default(true)
+  imageEnabled             Boolean @default(true)
+  titleCredits             Int     @default(1)
+  descriptionCredits       Int     @default(1)
+  seoCredits               Int     @default(1)
+  fullListingCredits       Int     @default(3)
+  imageCredits             Int     @default(8)
+}
+
+model AiUsageLog {
+  id          String   @id @default(cuid())
+  vendorId    String
+  sellerName  String
+  feature     String
+  model       String?
+  reason      String?
+  credits     Int
+  createdAt   DateTime @default(now())
+
+  @@index([vendorId, createdAt])
+  @@index([createdAt, feature])
+}

@@ -1,0 +1,482 @@
+[
+ {
+  "name": "Everyday cotton crew tee, relaxed fit",
+  "category": "clothing",
+  "artKey": "tee",
+  "artColor": "#e5245c",
+  "priceCents": 1400,
+  "compareAtCents": 2400,
+  "ratingAvg": 4.5,
+  "ratingCount": 2140
+ },
+ {
+  "name": "Fleece pullover hoodie with front pocket",
+  "category": "clothing",
+  "artKey": "hoodie",
+  "artColor": "#5b3fc4",
+  "priceCents": 3200,
+  "compareAtCents": 4900,
+  "ratingAvg": 4.6,
+  "ratingCount": 988
+ },
+ {
+  "name": "Summer midi dress, flowy A-line",
+  "category": "clothing",
+  "artKey": "dress",
+  "artColor": "#ff7a45",
+  "priceCents": 2900,
+  "compareAtCents": 4500,
+  "ratingAvg": 4.3,
+  "ratingCount": 612
+ },
+ {
+  "name": "Slim straight stretch jeans",
+  "category": "clothing",
+  "artKey": "jeans",
+  "artColor": "#2f5fae",
+  "priceCents": 3600,
+  "compareAtCents": 5500,
+  "ratingAvg": 4.2,
+  "ratingCount": 1503
+ },
+ {
+  "name": "Lightweight running sneakers",
+  "category": "clothing",
+  "artKey": "shoe",
+  "artColor": "#18a999",
+  "priceCents": 4800,
+  "compareAtCents": 8000,
+  "ratingAvg": 4.4,
+  "ratingCount": 3320
+ },
+ {
+  "name": "Structured daily tote bag",
+  "category": "clothing",
+  "artKey": "bag",
+  "artColor": "#a4663a",
+  "priceCents": 2700,
+  "compareAtCents": 4000,
+  "ratingAvg": 4.1,
+  "ratingCount": 455
+ },
+ {
+  "name": "14-inch thin laptop, 16 GB RAM, 512 GB SSD",
+  "category": "electronics",
+  "artKey": "laptop",
+  "artColor": "#6a5cff",
+  "priceCents": 64900,
+  "compareAtCents": 79900,
+  "ratingAvg": 4.6,
+  "ratingCount": 821
+ },
+ {
+  "name": "43-inch 4K smart TV",
+  "category": "electronics",
+  "artKey": "tv",
+  "artColor": "#2f80ed",
+  "priceCents": 27900,
+  "compareAtCents": 35900,
+  "ratingAvg": 4.4,
+  "ratingCount": 1290
+ },
+ {
+  "name": "Wireless noise-cancelling headphones",
+  "category": "electronics",
+  "artKey": "headphones",
+  "artColor": "#e5245c",
+  "priceCents": 8900,
+  "compareAtCents": 14900,
+  "ratingAvg": 4.7,
+  "ratingCount": 5402
+ },
+ {
+  "name": "Mirrorless camera with 15–45 mm lens",
+  "category": "electronics",
+  "artKey": "camera",
+  "artColor": "#4b4660",
+  "priceCents": 52900,
+  "compareAtCents": 62900,
+  "ratingAvg": 4.8,
+  "ratingCount": 377
+ },
+ {
+  "name": "Portable Bluetooth speaker, water resistant",
+  "category": "electronics",
+  "artKey": "speaker",
+  "artColor": "#11998e",
+  "priceCents": 3900,
+  "compareAtCents": 5900,
+  "ratingAvg": 4.3,
+  "ratingCount": 2218
+ },
+ {
+  "name": "Studio over-ear monitor headphones",
+  "category": "electronics",
+  "artKey": "headphones",
+  "artColor": "#37324a",
+  "priceCents": 6400,
+  "compareAtCents": 8500,
+  "ratingAvg": 4.2,
+  "ratingCount": 390
+ },
+ {
+  "name": "Linen shade table lamp",
+  "category": "decor",
+  "artKey": "lamp",
+  "artColor": "#f2a65a",
+  "priceCents": 3400,
+  "compareAtCents": 5200,
+  "ratingAvg": 4.5,
+  "ratingCount": 744
+ },
+ {
+  "name": "Ceramic vase with dried flowers",
+  "category": "decor",
+  "artKey": "vase",
+  "artColor": "#3f7fbf",
+  "priceCents": 2200,
+  "compareAtCents": 3500,
+  "ratingAvg": 4.4,
+  "ratingCount": 516
+ },
+ {
+  "name": "Framed landscape wall art, 40 × 50 cm",
+  "category": "decor",
+  "artKey": "frame",
+  "artColor": "#8ecae6",
+  "priceCents": 2600,
+  "compareAtCents": 3900,
+  "ratingAvg": 4.2,
+  "ratingCount": 233
+ },
+ {
+  "name": "Velvet cushion covers, set of 2",
+  "category": "decor",
+  "artKey": "cushion",
+  "artColor": "#9b3d7a",
+  "priceCents": 1800,
+  "compareAtCents": 2800,
+  "ratingAvg": 4.6,
+  "ratingCount": 1876
+ },
+ {
+  "name": "Indoor plant with ceramic pot",
+  "category": "decor",
+  "artKey": "plant",
+  "artColor": "#d9704c",
+  "priceCents": 2400,
+  "compareAtCents": 3200,
+  "ratingAvg": 4.3,
+  "ratingCount": 402
+ },
+ {
+  "name": "Warm glow bedside lamp, dimmable",
+  "category": "decor",
+  "artKey": "lamp",
+  "artColor": "#6bbf8a",
+  "priceCents": 2900,
+  "compareAtCents": 4500,
+  "ratingAvg": 4.5,
+  "ratingCount": 958
+ },
+ {
+  "name": "Foldable camera drone with 4K video",
+  "category": "gadgets",
+  "artKey": "drone",
+  "artColor": "#ff8a1f",
+  "priceCents": 15900,
+  "compareAtCents": 23900,
+  "ratingAvg": 4.2,
+  "ratingCount": 689
+ },
+ {
+  "name": "Virtual reality headset with controllers",
+  "category": "gadgets",
+  "artKey": "vr",
+  "artColor": "#e9e6f5",
+  "priceCents": 29900,
+  "compareAtCents": 34900,
+  "ratingAvg": 4.5,
+  "ratingCount": 1104
+ },
+ {
+  "name": "Wireless game controller",
+  "category": "gadgets",
+  "artKey": "gamepad",
+  "artColor": "#5b3fc4",
+  "priceCents": 3500,
+  "compareAtCents": 5500,
+  "ratingAvg": 4.6,
+  "ratingCount": 4311
+ },
+ {
+  "name": "Programmable desk robot companion",
+  "category": "gadgets",
+  "artKey": "robot",
+  "artColor": "#2fb4c9",
+  "priceCents": 7400,
+  "compareAtCents": 9900,
+  "ratingAvg": 4.1,
+  "ratingCount": 198
+ },
+ {
+  "name": "Smart fitness ring, sleep tracking",
+  "category": "gadgets",
+  "artKey": "ring",
+  "artColor": "#8f8aa3",
+  "priceCents": 11900,
+  "compareAtCents": 16900,
+  "ratingAvg": 4,
+  "ratingCount": 265
+ },
+ {
+  "name": "Mini action camera, 4K",
+  "category": "gadgets",
+  "artKey": "camera",
+  "artColor": "#ffb21a",
+  "priceCents": 6900,
+  "compareAtCents": 11000,
+  "ratingAvg": 4.3,
+  "ratingCount": 830
+ },
+ {
+  "name": "Classic analog watch, leather strap",
+  "category": "watches",
+  "artKey": "watch",
+  "artColor": "#8b5a2b",
+  "priceCents": 4500,
+  "compareAtCents": 7500,
+  "ratingAvg": 4.5,
+  "ratingCount": 1320
+ },
+ {
+  "name": "AMOLED smartwatch with calling",
+  "category": "watches",
+  "artKey": "smartwatch",
+  "artColor": "#37324a",
+  "priceCents": 5900,
+  "compareAtCents": 9900,
+  "ratingAvg": 4.4,
+  "ratingCount": 6120
+ },
+ {
+  "name": "Minimalist mesh band watch",
+  "category": "watches",
+  "artKey": "watch",
+  "artColor": "#9aa0ad",
+  "priceCents": 3800,
+  "compareAtCents": 6000,
+  "ratingAvg": 4.3,
+  "ratingCount": 720
+ },
+ {
+  "name": "Sport smartwatch with GPS",
+  "category": "watches",
+  "artKey": "smartwatch",
+  "artColor": "#ff5a36",
+  "priceCents": 12900,
+  "compareAtCents": 17900,
+  "ratingAvg": 4.6,
+  "ratingCount": 940
+ },
+ {
+  "name": "Rose tone dress watch",
+  "category": "watches",
+  "artKey": "watch",
+  "artColor": "#d98c8c",
+  "priceCents": 4200,
+  "compareAtCents": 6800,
+  "ratingAvg": 4.4,
+  "ratingCount": 387
+ },
+ {
+  "name": "Kids learning watch",
+  "category": "watches",
+  "artKey": "watch",
+  "artColor": "#2f80ed",
+  "priceCents": 1600,
+  "compareAtCents": 2500,
+  "ratingAvg": 4.2,
+  "ratingCount": 212
+ },
+ {
+  "name": "Shockproof clear phone case",
+  "category": "mobile",
+  "artKey": "phonecase",
+  "artColor": "#7cc7e8",
+  "priceCents": 900,
+  "compareAtCents": 1600,
+  "ratingAvg": 4.3,
+  "ratingCount": 8754
+ },
+ {
+  "name": "65 W fast wall charger",
+  "category": "mobile",
+  "artKey": "charger",
+  "artColor": "#5b3fc4",
+  "priceCents": 2100,
+  "compareAtCents": 3400,
+  "ratingAvg": 4.7,
+  "ratingCount": 3908
+ },
+ {
+  "name": "20,000 mAh power bank",
+  "category": "mobile",
+  "artKey": "powerbank",
+  "artColor": "#24104f",
+  "priceCents": 2600,
+  "compareAtCents": 4200,
+  "ratingAvg": 4.6,
+  "ratingCount": 5120
+ },
+ {
+  "name": "Braided USB-C cable, 2 m",
+  "category": "mobile",
+  "artKey": "cable",
+  "artColor": "#e5245c",
+  "priceCents": 700,
+  "compareAtCents": 1200,
+  "ratingAvg": 4.4,
+  "ratingCount": 11020
+ },
+ {
+  "name": "True wireless earbuds with charging case",
+  "category": "mobile",
+  "artKey": "earbuds",
+  "artColor": "#f4f2fa",
+  "priceCents": 3100,
+  "compareAtCents": 5400,
+  "ratingAvg": 4.3,
+  "ratingCount": 7241
+ },
+ {
+  "name": "Magnetic silicone phone case",
+  "category": "mobile",
+  "artKey": "phonecase",
+  "artColor": "#18a999",
+  "priceCents": 1200,
+  "compareAtCents": 2000,
+  "ratingAvg": 4.2,
+  "ratingCount": 1468
+ },
+ {
+  "name": "Soft teddy bear, 45 cm",
+  "category": "toys",
+  "artKey": "bear",
+  "artColor": "#c8894e",
+  "priceCents": 1900,
+  "compareAtCents": 2900,
+  "ratingAvg": 4.8,
+  "ratingCount": 2760
+ },
+ {
+  "name": "Remote control racing car",
+  "category": "toys",
+  "artKey": "car",
+  "artColor": "#e5245c",
+  "priceCents": 3300,
+  "compareAtCents": 5200,
+  "ratingAvg": 4.3,
+  "ratingCount": 1195
+ },
+ {
+  "name": "Building blocks set, 250 pieces",
+  "category": "toys",
+  "artKey": "blocks",
+  "artColor": "#38b36b",
+  "priceCents": 2800,
+  "compareAtCents": 4000,
+  "ratingAvg": 4.7,
+  "ratingCount": 1832
+ },
+ {
+  "name": "Indoor and outdoor football",
+  "category": "toys",
+  "artKey": "ball",
+  "artColor": "#ff8a1f",
+  "priceCents": 1400,
+  "compareAtCents": 2200,
+  "ratingAvg": 4.4,
+  "ratingCount": 640
+ },
+ {
+  "name": "Walking, talking toy robot",
+  "category": "toys",
+  "artKey": "robot",
+  "artColor": "#ffb21a",
+  "priceCents": 2500,
+  "compareAtCents": 3800,
+  "ratingAvg": 4.1,
+  "ratingCount": 357
+ },
+ {
+  "name": "Die-cast mini car, collector edition",
+  "category": "toys",
+  "artKey": "car",
+  "artColor": "#2f80ed",
+  "priceCents": 1100,
+  "compareAtCents": 1800,
+  "ratingAvg": 4.5,
+  "ratingCount": 489
+ },
+ {
+  "name": "Vitamin C face serum, 30 ml",
+  "category": "beauty",
+  "artKey": "bottle",
+  "artColor": "#ffb21a",
+  "priceCents": 1300,
+  "compareAtCents": 2200,
+  "ratingAvg": 4.4,
+  "ratingCount": 3012
+ },
+ {
+  "name": "Matte lipstick, long wear",
+  "category": "beauty",
+  "artKey": "lipstick",
+  "artColor": "#c81d4e",
+  "priceCents": 800,
+  "compareAtCents": 1400,
+  "ratingAvg": 4.3,
+  "ratingCount": 2280
+ },
+ {
+  "name": "Daily hydrating moisturiser",
+  "category": "beauty",
+  "artKey": "jar",
+  "artColor": "#7ac8b8",
+  "priceCents": 1500,
+  "compareAtCents": 2300,
+  "ratingAvg": 4.6,
+  "ratingCount": 1745
+ },
+ {
+  "name": "Ionic hair dryer, 1800 W",
+  "category": "beauty",
+  "artKey": "dryer",
+  "artColor": "#8b5cf6",
+  "priceCents": 3700,
+  "compareAtCents": 5800,
+  "ratingAvg": 4.5,
+  "ratingCount": 902
+ },
+ {
+  "name": "Eau de parfum, 50 ml",
+  "category": "beauty",
+  "artKey": "bottle",
+  "artColor": "#d77fa1",
+  "priceCents": 3400,
+  "compareAtCents": 5000,
+  "ratingAvg": 4.2,
+  "ratingCount": 566
+ },
+ {
+  "name": "Overnight repair face cream",
+  "category": "beauty",
+  "artKey": "jar",
+  "artColor": "#f08a8a",
+  "priceCents": 1700,
+  "compareAtCents": 2700,
+  "ratingAvg": 4.5,
+  "ratingCount": 831
+ }
+]

@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: velora-marketplace
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npx prisma generate
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STATIC_DIR
+        value: ../web
+      - key: TRUST_PROXY
+        value: "1"
+      - key: SUPABASE_STORAGE_BUCKET
+        value: product-images
+      - key: GEMINI_TEXT_MODEL
+        value: gemini-4-hydrogen
+      - key: GEMINI_IMAGE_MODEL
+        value: gemini-nano-banana-3
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
