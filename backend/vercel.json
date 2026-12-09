@@ -1,16 +1,9 @@
 {
   "$schema": "https://vercel.sh",
-  "version": 2,
   "buildCommand": "npm run build",
   "outputDirectory": "public",
   "regions": ["hnd1"],
-  "functions": {
-    "api/index.js": {
-      "runtime": "@vercel/node@3"
-    }
-  },
-  "routes": [
-    { "src": "/api/(.*)", "dest": "/api/index.js" },
-    { "handle": "filesystem" }
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" }
   ]
 }
